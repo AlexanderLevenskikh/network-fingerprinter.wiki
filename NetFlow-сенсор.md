@@ -16,8 +16,8 @@ http://www.rhd.ru/docs/manuals/enterprise/RHEL-4-Manual/sysadmin-guide/ch-kernel
 ##### Установка
 1. Загрузка последней версии ipt-netflow
 ```
-git clone git://github.com/aabc/ipt-netflow.git ipt-netflow
-cd ipt-netflow
+# git clone git://github.com/aabc/ipt-netflow.git ipt-netflow
+# cd ipt-netflow
 ```
 
 2. Подготовка ядра
@@ -28,7 +28,19 @@ cd ipt-netflow
 ```
 
 3. Подготовка Iptables
-Установка `pkg-config` (управление флагами компилятора и компоновщика для библиотек):
+Установка `pkg-config` (управление флагами компилятора и компоновщика для библиотек), `iptables-devel`:
+```
+# apt install iptables-dev pkg-config
 ```
 
+4. Сборка модуля 
+Установим dkms для 
+*DKMS нужен для автоматической компиляции модуля после обновления ядра*
+*В данной конфигурации SNMP отключен, если необходимо, обратитесь к официальной документации ipt-netflow*
 ```
+# apt-get install dkms
+~/ipt-netflow# ./configure --disable-snmp-agent
+~/ipt-netflow# make all install
+~/ipt-netflow# depmod
+```
+
