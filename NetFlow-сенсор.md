@@ -52,7 +52,7 @@ http://www.rhd.ru/docs/manuals/enterprise/RHEL-4-Manual/sysadmin-guide/ch-kernel
 Добавим конфигурацию ipt_NETFLOW:
 ```
 touch /etc/modprobe.d/ipt_NETFLOW.conf
-echo options ipt_NETFLOW destination=192.168.1.50:2055 protocol=10 natevents=1 promisc=1 > /etc/modprobe.d/ipt_NETFLOW.conf
+echo options ipt_NETFLOW destination=$HOST:$PORT protocol=10 natevents=1 promisc=1 > /etc/modprobe.d/ipt_NETFLOW.conf
 modprobe ipt_NETFLOW
 ```
 
