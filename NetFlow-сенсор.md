@@ -58,9 +58,9 @@ modprobe ipt_NETFLOW
 
 Настроим iptables и интерфейс:
 ```
-iptables -I FORWARD -j NETFLOW
-iptables -A PREROUTING -t raw -i ensX -j NETFLOW
-ifconfig ensX promisc
+# iptables -I FORWARD -j NETFLOW
+# iptables -A PREROUTING -t raw -i ensX -j NETFLOW
+# ifconfig ensX promisc
 ```
 
 #### Пример
@@ -72,7 +72,7 @@ ifconfig ensX promisc
 * Выполним все описанные выше шаги для установки ipt_NETFLOW
 * Включим ip forwarding:
 ```
-sysctl -w net.ipv4.ip_forward=1
+# sysctl -w net.ipv4.ip_forward=1
 ```
 * `/etc/netplan/*.yml:`
 ```
