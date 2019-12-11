@@ -72,7 +72,8 @@ modprobe ipt_NETFLOW
 * Выполним все описанные выше шаги для установки ipt_NETFLOW
 * Включим ip forwarding:
 ```
-# sysctl -w net.ipv4.ip_forward=1
+/etc/sysctl.conf:
+net.ipv4.ip_forward=1
 ```
 * `/etc/netplan/*.yml:`
 ```
