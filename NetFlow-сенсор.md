@@ -34,13 +34,17 @@ http://www.rhd.ru/docs/manuals/enterprise/RHEL-4-Manual/sysadmin-guide/ch-kernel
 ```
 
 4. Сборка модуля 
-Установим dkms для 
-*DKMS нужен для автоматической компиляции модуля после обновления ядра*
+*DKMS нужен для автоматической компиляции модуля после обновления ядра (--disable-snmp-agent)*
+*Включим NAT events (--enable-natevents)*
+*Экспортировать MAC-адрес источника/назначения, MAC-адрес становится частью ключа потока (--enable-macaddress)*
+*Отслеживание направления (--enable-direction)*
 *В данной конфигурации SNMP отключен, если необходимо, обратитесь к официальной документации ipt-netflow*
+*Неразборчивый режим (--enable-promisc)*
 ```
 # apt-get install dkms
-~/ipt-netflow# ./configure --disable-snmp-agent
+~/ipt-netflow# ./configure --disable-snmp-agent --enable-natevents --enable-macaddress  --enable-direction --enable-promisc
 ~/ipt-netflow# make all install
 ~/ipt-netflow# depmod
 ```
 
+##### Конфигурация
