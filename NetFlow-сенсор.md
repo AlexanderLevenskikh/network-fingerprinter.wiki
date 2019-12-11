@@ -46,5 +46,12 @@ http://www.rhd.ru/docs/manuals/enterprise/RHEL-4-Manual/sysadmin-guide/ch-kernel
 ~/ipt-netflow# make all install
 ~/ipt-netflow# depmod
 ```
+Модуль будет расположен в `/lib/modules/'uname -r'/extra/ipt_NETFLOW.ko`
+##### Запуск
 
-##### Конфигурация
+Добавим конфигурацию ipt_NETFLOW:
+```
+touch /etc/modprobe.d/ipt_NETFLOW.conf
+echo options ipt_NETFLOW destination=192.168.1.50:2055 protocol=10 natevents=1 promisc=1 > /etc/modprobe.d/ipt_NETFLOW.conf
+modprobe ipt_NETFLOW
+```
