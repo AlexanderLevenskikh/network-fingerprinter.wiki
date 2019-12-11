@@ -76,11 +76,16 @@ sysctl -w net.ipv4.ip_forward=1
 ```
 * `/etc/netplan/*.yml:`
 ```
-ethernets:
+
+network:
+    ethernets:
         ens33:
             dhcp4: true
         ens38:
             addresses: [192.168.1.10/24]
             dhcp4: no
-
+        ens39:
+            addresses: [192.168.2.10/24]
+            dhcp4: no
+    version: 2
 ```
