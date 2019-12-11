@@ -55,3 +55,23 @@ touch /etc/modprobe.d/ipt_NETFLOW.conf
 echo options ipt_NETFLOW destination=192.168.1.50:2055 protocol=10 natevents=1 promisc=1 > /etc/modprobe.d/ipt_NETFLOW.conf
 modprobe ipt_NETFLOW
 ```
+
+Настроим iptables и интерфейс:
+```
+iptables -A PREROUTING -t raw -i ensX -j NETFLOW
+ifconfig ensX promisc
+```
+
+#### Пример
+Предположим, сенсор располагается в подсети `192.168.128.0/24` (NAT), имеет динамический IP-адрес и прослушивает трафик на интерфейсе `ens33`, и также подключен к локальной сети `192.168.1.0/24` со статическим IP `192.168.1.10`
+`/etc/netplan/*.yml:`
+```
+ethernets:
+        ens33:
+            dhcp4: true
+        ens38:
+            addresses: [192.168.1.10/24]
+            gateway: 192.168.1.1
+            dhcp4: no
+
+```
