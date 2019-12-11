@@ -72,7 +72,7 @@ ethernets:
             dhcp4: true
         ens38:
             addresses: [192.168.1.10/24]
-            gateway: 192.168.1.1
+            gateway4: 192.168.1.1
             dhcp4: no
 
 ```
