@@ -76,7 +76,6 @@ sysctl -w net.ipv4.ip_forward=1
 ```
 * `/etc/netplan/*.yml:`
 ```
-
 network:
     ethernets:
         ens33:
@@ -88,4 +87,19 @@ network:
             addresses: [192.168.2.10/24]
             dhcp4: no
     version: 2
+```
+
+#### Настройка коллектора
+* `/etc/netplan/*.yml:`
+```
+network:
+    ethernets:
+        ens33:
+            dhcp4: true
+        ens38:
+            addresses:
+            - 192.168.1.50/24
+            nameservers: {}
+    version: 2
+
 ```
