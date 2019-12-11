@@ -58,6 +58,7 @@ modprobe ipt_NETFLOW
 
 Настроим iptables и интерфейс:
 ```
+iptables -I FORWARD -j NETFLOW
 iptables -A PREROUTING -t raw -i ensX -j NETFLOW
 ifconfig ensX promisc
 ```
