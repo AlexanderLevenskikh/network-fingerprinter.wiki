@@ -75,6 +75,12 @@ modprobe ipt_NETFLOW
 /etc/sysctl.conf:
 net.ipv4.ip_forward=1
 ```
+
+Включим NAT:
+```
+iptables -t nat -A POSTROUTING -o $EXT_INTERFACE -j SNAT --to-source $EXT_IP_ADDRESS 
+```
+
 * `/etc/netplan/*.yml:`
 ```
 network:
