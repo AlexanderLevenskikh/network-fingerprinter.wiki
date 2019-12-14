@@ -113,4 +113,4 @@ Primary DNS: любой (например, 8.8.8.8)
 ```
 
 Готово. Смотрим логи в кибане:
-![](https://imgur.com/EFPNKXs)
+![](https://i.imgur.com/EFPNKXs.png)
