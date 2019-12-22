@@ -1,3 +1,5 @@
+TODO: выкинуть, netflow не будем использовать
+
 https://packages.debian.org/source/sid/iptables-netflow
 
 Подробнее про NetFlow:
