@@ -11,10 +11,10 @@ We use tshark output field `tls_handshake_tls_handshake_type` to detect client h
 `EllipticCurve:tls_handshake_extensions_supported_groups_tls_handshake_extensions_supported_group`
 `EllipticCurvePointFormat:tls_handshake_extensions_ec_point_formats_tls_handshake_extensions_ec_point_format`
 
-Let's calculate sample TLS client hello JA3 MD5-hash:
-`771,52392-52393-49199-49200-49195-49196-49171-49161-49172-49162-156-157-47-53-49170-10-4867-4865-4866,0-5-10-11-13-65281-18-43-51,29-23-24-25,0`\
+Let's calculate sample TLS client hello JA3 MD5-hash from our pcap:
+`771,49199-49200-49195-49196-52392-52393-49171-49161-49172-49162-156-157-47-53-49170-10,5-10-11-35-13-65281-18,29-23-24-25,0`\
 Resulting MD5 hash is `1f24dbdea9cbd448a034e5d87c14168f`\
 Search this on `ja3er.com`:
 ```
-Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.108 Safari/537.36 (count: 1, last seen: 2019-12-24 09:24:01)
+Mozilla/5.0 (X11; U; Linux x86_64; de; rv:1.9.2.8) Gecko/20100723 Ubuntu/10.04 (lucid) Firefox/3.6.8 (count: 1, last seen: 2019-09-29 01:08:29)
 ```
